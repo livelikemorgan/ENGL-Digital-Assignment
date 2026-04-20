@@ -1,2 +1,637 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Is Having a Boyfriend Embarrassing Now?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0b10;
+    --bg2: #13111a;
+    --bg3: #1a1825;
+    --text: #f0ece4;
+    --muted: #8a8598;
+    --accent: #ff4d6d;
+    --lime: #c8f135;
+    --border: rgba(255,255,255,0.08);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12,11,16,0.85);
+    backdrop-filter: blur(12px);
+  }
+  nav .logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,77,109,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,241,53,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    max-width: 14ch;
+    margin-bottom: 2rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    max-width: 55ch;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.2rem;
+    margin-bottom: 3rem;
+  }
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-scroll span {
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    display: block;
+  }
+  .hero-corner {
+    position: absolute;
+    top: 5rem;
+    right: 3rem;
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .hero-corner strong {
+    display: block;
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 3rem;
+    border-bottom: 1px solid var(--border);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  .body-text {
+    max-width: 65ch;
+    color: rgba(240,236,228,0.85);
+    line-height: 1.85;
+    font-size: 1rem;
+  }
+  .body-text + .body-text { margin-top: 1.2rem; }
+
+  /* TWO COLUMN */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .two-col .col-right { padding-top: 2rem; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--text);
+    border-left: 3px solid var(--lime);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    margin: 2.5rem 0;
+  }
+
+  /* STAT CARDS */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(255,255,255,0.18); }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .stat-card.red::before { background: var(--accent); }
+  .stat-card.lime::before { background: var(--lime); }
+  .stat-card.muted::before { background: var(--muted); }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-card.red .stat-number { color: var(--accent); }
+  .stat-card.lime .stat-number { color: var(--lime); }
+  .stat-card.muted .stat-number { color: var(--muted); }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* TERMS */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 2.5rem 0;
+  }
+  .term {
+    background: var(--bg2);
+    padding: 1.75rem 1.5rem;
+    transition: background 0.2s;
+  }
+  .term:hover { background: var(--bg3); }
+  .term-word {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .term-def {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* MEMPHIS SECTION */
+  .memphis-section {
+    background: var(--bg2);
+    border-radius: 4px;
+    padding: 4rem;
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .memphis-section::after {
+    content: 'MEMPHIS';
+    position: absolute;
+    bottom: -1rem;
+    right: 1rem;
+    font-family: var(--serif);
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.025);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* TENSION BAR */
+  .tension-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg3);
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .tension-side {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .tension-vs {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--muted);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .tension-side.left { text-align: right; color: var(--lime); }
+  .tension-side.right { color: var(--accent); }
+
+  /* CLOSING */
+  .closing {
+    text-align: center;
+    padding: 7rem 3rem;
+    max-width: none;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .closing-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255,77,109,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .closing h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    max-width: 18ch;
+    margin: 0 auto 2rem;
+  }
+  .closing .body-text {
+    max-width: 55ch;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .closing-takeaway {
+    display: inline-block;
+    margin-top: 3rem;
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* CITATIONS */
+  .citations {
+    padding: 4rem 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .citations h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cite-item {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+  .cite-item a { color: rgba(200,241,53,0.6); text-decoration: none; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* HORIZONTAL RULE */
+  .hr { height: 1px; background: var(--border); margin: 2rem 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-corner { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .stat-row { grid-template-columns: 1fr; }
+    .terms-grid { grid-template-columns: 1fr; }
+    .memphis-section { padding: 2.5rem 1.5rem; }
+    .closing { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .citations { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Gen Z & Love</a>
+  <ul>
+    <li><a href="#public">Online</a></li>
+    <li><a href="#casual">Casual Era</a></li>
+    <li><a href="#data">The Data</a></li>
+    <li><a href="#memphis">Memphis</a></li>
+    <li><a href="#citations">Sources</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-corner">
+    ENGL 1020<br>
+    Multimodal Composition<br>
+    <strong>Morgan Boamah</strong>
+  </div>
+  <p class="hero-label">The Shifting Landscape of Gen Z Romance</p>
+  <h1>Is having a boyfriend <em>embarrassing</em> now?</h1>
+  <p class="hero-sub">
+    Social media didn't kill our love lives. But it absolutely rewrote the rules. Here's what's really going on with Gen Z and relationships — beyond the TikTok hot takes.
+  </p>
+  <div class="hero-scroll">
+    <span></span>
+    Scroll to explore
+  </div>
+</div>
+
+<!-- SECTION 1: LOVE GOES PUBLIC -->
+<section id="public">
+  <p class="section-label reveal">01 — The Public Performance</p>
+  <div class="two-col">
+    <div>
+      <h2 class="reveal">Love used to be <em>private.</em> Now it's content.</h2>
+      <p class="body-text reveal reveal-delay-1">For most of history, a relationship was something between two people. Then Instagram happened. Now it lives online — in couple posts, "soft launches," going Instagram official, and the whole ritual of posting your person.</p>
+      <p class="body-text reveal reveal-delay-2">That visibility changes everything. When your relationship exists online, it also exists for everyone else to comment on, judge, and screenshot. Researchers have found that social media makes all peer relationships more visible — which means a couple's dynamic is no longer just their business.</p>
+      <p class="body-text reveal reveal-delay-3">And here's the thing: some Gen Z folks have figured out a workaround. If you never call someone your boyfriend or girlfriend, there's nothing to post. Nothing to perform. Nothing to answer for when things go sideways.</p>
+    </div>
+    <div class="col-right">
+      <div class="pull-quote reveal">"If you never put a label on it, there's nothing for people to watch fall apart."</div>
+      <p class="body-text reveal reveal-delay-1">Staying undefined can feel safer than being official — not because commitment is scary, but because public failure is. That's a pressure previous generations literally never had to think about.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: CASUAL ERA -->
+<section id="casual">
+  <p class="section-label reveal">02 — The Casual Era</p>
+  <h2 class="reveal">Ghosting, Situationships, <em>and Heteropessimism</em></h2>
+  <p class="body-text reveal reveal-delay-1">You probably already know these words. But they're not just slang — they represent real shifts in how Gen Z approaches dating. And social media is at the center of all of it.</p>
+
+  <div class="terms-grid reveal reveal-delay-2">
+    <div class="term">
+      <p class="term-word">Ghosting</p>
+      <p class="term-def">Disappearing from someone's life without a breakup conversation. Research shows it's become so normalized that most Gen Z college students consider it a standard part of dating.</p>
+    </div>
+    <div class="term">
+      <p class="term-word">Situationship</p>
+      <p class="term-def">Acting like a couple — texting daily, hanging out constantly — but refusing to put a label on it. Flexible, non-committal, and low-accountability by design.</p>
+    </div>
+    <div class="term">
+      <p class="term-word">Heteropessimism</p>
+      <p class="term-def">A growing frustration with straight relationships, especially as young men and women are developing more different values and worldviews than ever before.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <p class="body-text reveal">TikTok didn't invent these patterns — but it gave them language, an audience, and a platform. Research on dating content on TikTok found that many young women were posting about feeling hopeless about relationships, often blaming themselves when things didn't work out.</p>
+      <p class="body-text reveal reveal-delay-1">It's created this loop: a relationship fails, it becomes content, the content goes viral, other people relate to it, and the idea that love is doomed spreads even further.</p>
+    </div>
+    <div class="col-right">
+      <div class="pull-quote reveal">"Social media made it easy to connect fast and disconnect just as fast."</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: DATA / COUNTERARGUMENT -->
+<section id="data">
+  <p class="section-label reveal">03 — But Wait</p>
+  <h2 class="reveal">Gen Z <em>still</em> wants love. The data says so.</h2>
+  <p class="body-text reveal reveal-delay-1">Here's where the narrative gets complicated. For all the situationship content and heteropessimism posts, Gen Z hasn't actually given up on love. Not even close.</p>
+
+  <div class="stat-row">
+    <div class="stat-card red reveal">
+      <p class="stat-number">90%</p>
+      <p class="stat-label">of Gen Z say they still want to get married someday. That's not a generation rejecting commitment.</p>
+    </div>
+    <div class="stat-card lime reveal reveal-delay-1">
+      <p class="stat-number">62%</p>
+      <p class="stat-label">say they and their friends don't really do one-night stands — more conservative than millennials were at the same age.</p>
+    </div>
+    <div class="stat-card muted reveal reveal-delay-2">
+      <p class="stat-number">28</p>
+      <p class="stat-label">college students studied showed most believed in love — they just see it as something that builds slowly over time, not instantly.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <p class="body-text reveal">Research on Gen Z college students found that most don't believe in love at first sight — but they do believe in love. They're just more patient and more intentional about it. They also acknowledged that social media shaped a lot of their expectations.</p>
+      <p class="body-text reveal reveal-delay-1">Gen Z is also the first generation to bring up mental health, past trauma, and emotional needs early in a relationship. Some people read that as avoidance. It can also be read as knowing exactly what you need and refusing to settle for less.</p>
+    </div>
+    <div class="col-right">
+      <div class="pull-quote reveal">"The bar hasn't been lowered — it's been raised."</div>
+      <p class="body-text reveal reveal-delay-1">Gen Z isn't anti-love. They're anti-settling. There's a big difference.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: MEMPHIS -->
+<section id="memphis">
+  <p class="section-label reveal">04 — A Memphis Lens</p>
+  <h2 class="reveal">Southern values meet <em>the algorithm</em></h2>
+
+  <div class="memphis-section reveal">
+    <p class="body-text" style="margin-bottom: 1.5rem;">Memphis isn't just any city. Southern culture has always placed a strong emphasis on family, community, and relationship milestones — especially in Black Southern culture, which makes up a major part of the city's identity. Dating with intention, meeting someone's family, working toward marriage — these things carry real social weight here.</p>
+    <p class="body-text" style="margin-bottom: 2rem;">So what happens when a Memphis Gen Z person grows up hearing one message at home and a completely different one every time they open TikTok?</p>
+
+    <div class="tension-row">
+      <div class="tension-side left">
+        Commitment matters.<br>
+        Meet their family.<br>
+        Think about your future.
+      </div>
+      <div class="tension-vs">VS</div>
+      <div class="tension-side right">
+        Protect your peace.<br>
+        Don't give labels.<br>
+        Being single is freedom.
+      </div>
+    </div>
+
+    <p class="body-text" style="margin-top: 1.5rem;">That tension is real, and it's playing out in Memphis households right now. Some young people feel pressure to adopt the casual style that dominates online spaces. Others hold onto the values their families modeled. Most are navigating something in between — and figuring it out in real time.</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="closing" id="closing">
+  <div class="closing-bg"></div>
+  <h2 class="reveal">Gen Z isn't <em>loveless.</em> They're just careful.</h2>
+  <p class="body-text reveal reveal-delay-1">Social media didn't make Gen Z hate relationships. It made them think harder about what they actually want from one. The rise of situationships and ghosting is real — but so is the 90% who still want to get married. So is the generation that refuses to rush into something just to have a label.</p>
+  <p class="body-text reveal reveal-delay-2" style="margin-top: 1.2rem;">What social media changed isn't the destination. Most Gen Z still wants love and partnership. But the road to get there looks very different now — and in cities like Memphis, that road runs between two very different maps.</p>
+  <p class="body-text reveal reveal-delay-3" style="margin-top: 1.2rem;">Gen Z may not have all the answers. But they are asking better questions about love than any generation before them.</p>
+  <div class="closing-takeaway reveal reveal-delay-3">Asking better questions</div>
+</div>
+
+<!-- CITATIONS -->
+<div class="citations" id="citations">
+  <h3>Works Cited</h3>
+  <p class="cite-item">Choukas-Bradley, Sophia, et al. "Transformation of Adolescent Peer Relations in the Social Media Context: Part 2." <em>Clinical Child and Family Psychology Review</em>, 2019, pmc.ncbi.nlm.nih.gov/articles/PMC6402323/.</p>
+  <p class="cite-item">Fiester, Talia. "Neoliberal Love and the Pathology of Gen Z's Singledom." University of Pennsylvania, 2023. Summarized in "What TikTok Reveals About Gen Z Dating." <em>Penn Today</em>, penntoday.upenn.edu/news/what-tiktok-reveals-about-gen-z-dating-hyperindividualism-heteropessimism.</p>
+  <p class="cite-item">"Gen Z and Dating: Prioritizing Mental Health, Authenticity, and Meaningful Connections." <em>Lebanon Valley College</em>, 7 Feb. 2025, <a href="https://www.lvc.edu/news/gen-z-and-dating-prioritizing-mental-health-authenticity-and-meaningful-connections/">www.lvc.edu/news/gen-z-and-dating…</a></p>
+  <p class="cite-item">"Gen Z Has a Different Attitude Toward One-Night Stands Than Millennials Did 20 Years Ago." <em>Fortune</em>, 13 Feb. 2025, fortune.com/2025/02/13/gen-z-millennials-relationships-sex-marriage/.</p>
+  <p class="cite-item">Isaf, Meghan. "The Role of Social Media in Dating Trends Among Gen Z College Students." <em>Elon Journal of Undergraduate Research in Communications</em>, vol. 11, no. 2, 2020, pp. 60–70.</p>
+  <p class="cite-item">Manalili, E. J., and M. C. Malcampo. "A Narrative Exploration of Romantic Experiences and Ideal Relationship Standards Among Filipino Gen Z." <em>Social Science and Humanities Journal</em>, 2025.</p>
+  <p class="cite-item">Twamley, Katherine. "Comment: Generation Z: Love in Crisis." <em>UCL News</em>, University College London, 14 Aug. 2025, <a href="https://www.ucl.ac.uk/news/2025/aug/comment-generation-z-love-crisis">www.ucl.ac.uk/news/2025/aug/comment-generation-z-love-crisis</a>.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Morgan Boamah &mdash; ENGL 1020 Multimodal Composition &mdash; Spring 2026</p>
+  <p>University of Memphis</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
